@@ -1,22 +1,22 @@
 pipeline{
     agent any
-    
+
     environment{
         PYTHON="C:\\Users\\BRANDED PC\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
     }
-    
+
     stages{
         stage('Checkout'){
             steps{
                 checkout scm
             }
         }
-        stage('setup python'){
+        stage('Setup Python'){
             steps{
                 bat '"%PYTHON%" --version'
             }
         }
-        stage('extract'){
+        stage('Extract'){
             steps{
                 bat '"%PYTHON%" extract.py'
             }
@@ -24,7 +24,13 @@ pipeline{
     }
     post{
         always{
-            echo 'Pipeline completed'
+            echo 'pipelin completed'
+        }
+        success{
+            echo 'Pipeline compelted'
+        }
+        failure{
+            echo 'Pipeline failed'
         }
     }
 }
